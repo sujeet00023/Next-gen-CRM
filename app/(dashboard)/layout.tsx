@@ -4,7 +4,8 @@ import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { AuthProvider, useAuth } from '@/components/AuthProvider'
 import { LayoutDashboard, Users, FileText, UserCog, Shield, Settings, CreditCard, Zap, LogOut, ChevronRight, Bell } from 'lucide-react'
-
+import { Sun, Moon } from 'lucide-react'
+import { useTheme } from '@/components/Themeprovider'
 const NAV = [
   { href:'/dashboard', label:'Dashboard', icon:LayoutDashboard },
   { href:'/clients',   label:'Clients',   icon:Users },
@@ -14,7 +15,6 @@ const NAV = [
   { href:'/billing',   label:'Billing',   icon:CreditCard, roles:['owner'] },
   { href:'/settings',  label:'Settings',  icon:Settings },
 ]
-
 const TITLES: Record<string,string> = {
   '/dashboard':'Dashboard','/clients':'Clients','/invoices':'Invoices',
   '/team':'Team','/audit-logs':'Audit Logs','/billing':'Billing & Plans','/settings':'Settings',
@@ -70,6 +70,8 @@ function Inner({ children }:{ children:React.ReactNode }) {
   const { user, loading } = useAuth()
   const router = useRouter()
   const pathname = usePathname()
+  const { theme, toggle } = useTheme()
+
   useEffect(()=>{ if (!loading&&!user) router.push('/login') },[user,loading,router])
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center">
@@ -89,10 +91,20 @@ function Inner({ children }:{ children:React.ReactNode }) {
         <header className="h-13 flex items-center justify-between px-6 py-3.5" style={{borderBottom:'1px solid var(--border)',background:'rgba(7,9,15,.8)',backdropFilter:'blur(10px)',position:'sticky',top:0,zIndex:30}}>
           <h1 className="text-sm font-semibold" style={{color:'var(--text)'}}>{TITLES[pathname]||'NexCRM'}</h1>
           <div className="flex items-center gap-3">
+             <button
+      onClick={toggle}
+      className="p-1.5 rounded-lg glass"
+      style={{ color: 'var(--text2)' }}
+      title="Toggle theme"
+    >
+      {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+    </button>
             <button className="p-1.5 rounded-lg glass" style={{color:'var(--text2)'}}><Bell size={15}/></button>
             <span className="text-xs" style={{color:'var(--text3)'}}>{new Date().toLocaleDateString('en-IN',{weekday:'short',month:'short',day:'numeric'})}</span>
           </div>
         </header>
+
+        
         <main className="flex-1 p-5 overflow-auto">{children}</main>
       </div>
     </div>

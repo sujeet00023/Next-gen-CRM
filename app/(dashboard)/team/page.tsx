@@ -21,7 +21,7 @@ function InviteModal({ onClose, onSave }:{ onClose():void; onSave():void }) {
   }
   return (
     <div className="modal-backdrop" onClick={e=>e.target===e.currentTarget&&onClose()}>
-      <div className="glass rounded-2xl w-full max-w-md animate-fadeIn" style={{border:'1px solid var(--bord2)'}}>
+      <div className="glass rounded-2xl w-full max-w-md animate-fadeIn" style={{border:'1px solid var(--bord2)', marginTop:'18rem'}}>
         <div className="flex items-center justify-between p-5" style={{borderBottom:'1px solid var(--border)'}}>
           <h2 className="font-bold" style={{color:'var(--text)'}}>Invite Member</h2>
           <button onClick={onClose} className="p-1.5 rounded-lg" style={{color:'var(--text3)',background:'var(--surface)'}}><X size={15}/></button>
@@ -80,7 +80,12 @@ export default function TeamPage() {
     <div className="animate-fadeIn">
       <div className="flex items-center justify-between mb-5">
         <div><h2 className="text-base font-bold" style={{color:'var(--text)'}}>Team</h2><p className="text-xs" style={{color:'var(--text3)'}}>{members.length} members</p></div>
-        {canManage&&<button className="btn-primary" onClick={()=>setShowInvite(true)}><Plus size={15}/>Invite</button>}
+        {canManage&&<button className="flex items-center gap-2 px-4 py-2 rounded-xl 
+             bg-gradient-to-r from-indigo-500 to-purple-600 
+             text-white font-medium shadow-md
+             hover:from-indigo-600 hover:to-purple-700 
+             hover:shadow-lg hover:scale-[1.03]
+             active:scale-[0.98] transition-all duration-200" onClick={()=>setShowInvite(true)}><Plus size={15}/>Invite</button>}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {loading?[...Array(3)].map((_,i)=><div key={i} className="skeleton h-36 rounded-xl"/>):
