@@ -1,3 +1,6 @@
+export const dynamic = "force-dynamic";
+
+
 import { NextRequest, NextResponse } from 'next/server'
 import dbConnect from '@/lib/mongodb'
 import AuditLog from '@/lib/models/AuditLog'

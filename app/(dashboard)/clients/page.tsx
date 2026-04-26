@@ -76,7 +76,18 @@ export default function ClientsPage() {
     <div className="animate-fadeIn">
       <div className="flex items-center justify-between mb-5">
         <div><h2 className="text-base font-bold" style={{color:'var(--text)'}}>Clients</h2><p className="text-xs" style={{color:'var(--text3)'}}>{total} total</p></div>
-        <button className="btn-primary" onClick={()=>setModal({open:true,client:null})}><Plus size={15}/> Add Client</button>
+              <button
+          onClick={() => setModal({open:true,client:null})}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl 
+                     bg-gradient-to-r from-indigo-500 to-purple-600 
+                     text-white font-medium shadow-md
+                     hover:from-indigo-600 hover:to-purple-700 
+                     hover:shadow-lg hover:scale-[1.03]
+                     active:scale-[0.98] transition-all duration-200"
+        >
+          <Plus size={16} />
+          Add Client
+        </button>
       </div>
       <div className="flex gap-2.5 mb-4 flex-wrap">
         <div className="relative flex-1 min-w-44">
